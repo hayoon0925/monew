@@ -39,6 +39,9 @@ dependencies {
     // Batch / Scheduling (뉴스 수집, 알림 정리, 백업)
     implementation 'org.springframework.boot:spring-boot-starter-batch'
 
+    // 비밀번호 암호화 (BCrypt) - Spring Security 전체가 아닌 암호화 모듈만 사용
+    implementation 'org.springframework.security:spring-security-crypto'
+
     // Swagger
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.8'
 
