@@ -3,13 +3,16 @@ spring:
     url: jdbc:postgresql://localhost:5433/monew
     username: monew
     password: monew1234
+  sql:
+    init:
+      mode: always   # 앱 시작 시 schema.sql 실행 (CREATE TABLE IF NOT EXISTS라 여러 번 실행해도 안전)
   jpa:
     hibernate:
-      ddl-auto: update   # 초기 개발 단계용. 스키마 확정 후 validate + schema.sql로 전환 권장
+      ddl-auto: validate   # 테이블은 schema.sql이 만들고, JPA는 엔티티와 테이블이 맞는지만 검사
     show-sql: true
   data:
     mongodb:
-      url: mongodb://localhost:27017/monew
+      uri: mongodb://localhost:27017/monew
 
 logging:
   level:
