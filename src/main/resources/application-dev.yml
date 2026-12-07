@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/monew
+    username: monew
+    password: monew1234
+  jpa:
+    hibernate:
+      ddl-auto: update   # 초기 개발 단계용. 스키마 확정 후 validate + schema.sql로 전환 권장
+    show-sql: true
+  data:
+    mongodb:
+      url: mongodb://localhost:27017/monew
+
+logging:
+  level:
+    com.sprint.monew: debug

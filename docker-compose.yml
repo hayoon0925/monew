@@ -1,0 +1,25 @@
+# 로컬 개발용 DB 컨테이너: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: monew-postgres
+    environment:
+      POSTGRES_DB: monew
+      POSTGRES_USER: monew
+      POSTGRES_PASSWORD: monew1234
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:7
+    container_name: monew-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  pg-data:
+  mongo-data:
