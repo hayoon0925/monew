@@ -25,6 +25,11 @@ management:
       exposure:
         include: health,info
 
+# 모든 로그 줄에 [requestId|userId]를 함께 출력
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}|%X{userId:-}]"
+
 monew:
   naver:
     client-id: ${NAVER_CLIENT_ID:}

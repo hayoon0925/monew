@@ -4,6 +4,9 @@ spring:
     driver-class-name: org.h2.Driver
     username: sa
     password:
+  sql:
+    init:
+      mode: never   # 테스트에서는 schema.sql 대신 엔티티 기준으로 테이블 생성
   jpa:
     hibernate:
       ddl-auto: create-drop
