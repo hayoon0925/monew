@@ -3,6 +3,9 @@ spring:
     name: monew
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
+  config:
+    # API 키 같은 비밀 값은 이 파일에 넣는다 (.gitignore에 등록돼 GitHub에 올라가지 않음)
+    import: optional:classpath:application-secret.yml
   jpa:
     open-in-view: false
     properties:
@@ -34,6 +37,16 @@ monew:
   naver:
     client-id: ${NAVER_CLIENT_ID:}
     client-secret: ${NAVER_CLIENT_SECRET:}
+  collector:
+    naver:
+      display: 50          # 키워드당 가져올 기사 수 (최대 100)
+    rss:
+      hankyung: https://www.hankyung.com/feed/all-news
+      chosun: https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml
+      yonhap: https://www.yna.co.kr/rss/news.xml
+  batch:
+    article-collect:
+      cron: "0 0 * * * *"  # 매시 정각 (초 분 시 일 월 요일)
   storage:
     s3:
       bucket: ${AWS_S3_BUCKET:monew-backup}
